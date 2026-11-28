@@ -48,7 +48,7 @@ Settings:
 | `enabled` | `true` | Master switch |
 | `idleSeconds` | `1200` | How long to wait after a turn ends before compacting |
 | `minTokens` | `120000` | Skip compaction when the context is smaller than this |
-| `minGrowth` | `40000` | After a compaction, skip until the context has grown this much past its size after the compaction |
+| `minGrowth` | `30000` | After a compaction, skip until the context has grown this much past its size after the compaction |
 | `dryRun` | `false` | Only report what would happen |
 | `instructions` | `""` | Optional focus for the compaction summary |
 | `announce` | `log,toast,notify` | Where to announce: `log`, `toast`, `notify` (push), `prompt` (a message in the chat) |

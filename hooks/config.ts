@@ -15,7 +15,7 @@ export const DEFAULTS: Config = {
   enabled: true,
   idleSeconds: 20 * 60,
   minTokens: 120_000,
-  minGrowth: 40_000,
+  minGrowth: 30_000,
   dryRun: false,
   instructions: '',
   announce: 'log,toast,notify',

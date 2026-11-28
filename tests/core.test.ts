@@ -56,9 +56,9 @@ describe('idle timer', () => {
   })
 
   test('hysteresis: after a compaction, skips until the context grew minGrowth since', async () => {
-    // compacts at BIG; the next turn ends at 110k (the new floor); idle again at 140k, 30k grown: skip; at 150k: compact
+    // compacts at BIG; the next turn ends at 110k (the new floor); idle again at 130k, 20k grown: skip; at 140k: compact
     const floor = 110_000
-    const { app, clock, host } = setup({ tokens: [BIG, floor, floor + 30_000, floor + 40_000] })
+    const { app, clock, host } = setup({ tokens: [BIG, floor, floor + 20_000, floor + 30_000] })
     await app.onTurnComplete(MAIN)
     await clock.advance(IDLE_MS)
     expect(host.data).toEqual([{ call: 'session.compact' }])
@@ -66,7 +66,7 @@ describe('idle timer', () => {
     expect(app.status.floorTokens).toBe(floor)
     await clock.advance(IDLE_MS)
     expect(host.data.length).toBe(1)
-    expect(app.status.lastOutcome).toBe(`skipped (idle): grew 30000 since the last compaction (floor ${floor}) < minGrowth ${DEFAULTS.minGrowth}`)
+    expect(app.status.lastOutcome).toBe(`skipped (idle): grew 20000 since the last compaction (floor ${floor}) < minGrowth ${DEFAULTS.minGrowth}`)
     await app.onTurnComplete(MAIN)
     await clock.advance(IDLE_MS)
     expect(host.data.length).toBe(2)
