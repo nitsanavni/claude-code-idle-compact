@@ -1,10 +1,11 @@
 {
   "name": "idle-compact",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "description": "Compacts the session after an idle period, before the prompt cache expires; tunable live",
   "userConfig": {
     "enabled": { "type": "boolean", "title": "Enabled", "description": "Master switch" },
     "idleSeconds": { "type": "number", "title": "Idle seconds", "description": "How long to wait after a turn ends before compacting (default 1200)" },
+    "maxIdleSeconds": { "type": "number", "title": "Max idle seconds", "description": "Skip when the timer fires later than this after the turn ended, e.g. after sleep: the cache is likely cold (default 3300)" },
     "minTokens": { "type": "number", "title": "Min tokens", "description": "Skip compaction when the context is smaller than this (default 120000)" },
     "minGrowth": { "type": "number", "title": "Min growth", "description": "After a compaction, skip until the context has grown this much past its size after the compaction (default 30000)" },
     "dryRun": { "type": "boolean", "title": "Dry run", "description": "Only report what would happen" },

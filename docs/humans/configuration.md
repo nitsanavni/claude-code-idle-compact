@@ -5,6 +5,7 @@ Seven settings control the mod. You will rarely need more than the first three.
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `idleSeconds` | `1200` (20 min) | How long to wait after a turn ends |
+| `maxIdleSeconds` | `3300` (55 min) | If the timer fires later than this (the computer slept), skip: the cache is likely cold |
 | `minTokens` | `120000` | Leave smaller conversations alone |
 | `minGrowth` | `30000` | After a compaction, wait until the conversation has grown this much again |
 | `enabled` | `true` | The master switch |
@@ -20,7 +21,7 @@ A setting can be set in four places. Each one overrides the ones before it, one 
 1. **Defaults**, the table above.
 2. **Plugin options**: in `/config`, or under `pluginConfigs` in `settings.json`. Use these for your personal defaults.
 3. **The project file** `.claude/idle-compact.json`. Commit it to share settings with everyone working in the repo.
-4. **Live changes**: ask Claude, and it uses the `config` tool. These are yours alone, kept outside git, and they apply in every project until you ask Claude to reset them.
+4. **Live changes**: ask Claude, and it uses the `config` tool. These are yours alone, kept outside git, and they apply in every project and session until you ask Claude to reset them. A live `instructions` or `afterPrompt` is the exception: it stays in the session where you set it.
 
 ![Which setting wins: four config layers, in order of precedence](diagrams/config.svg)
 

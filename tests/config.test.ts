@@ -66,7 +66,7 @@ describe('layers in the app', () => {
     })
     const r = JSON.parse(await app.report())
     expect(r.config).toEqual({ ...DEFAULTS, minTokens: 3, idleSeconds: 20, dryRun: true })
-    expect(r.layers).toEqual({ userConfig: { minTokens: 1, idleSeconds: 10, dryRun: true }, projectFile: { minTokens: 2, idleSeconds: 20 }, live: { minTokens: 3 } })
+    expect(r.layers).toEqual({ userConfig: { minTokens: 1, idleSeconds: 10, dryRun: true }, projectFile: { minTokens: 2, idleSeconds: 20 }, live: { minTokens: 3 }, session: {} })
   })
 
   test('the project file is re-read at every arm', async () => {

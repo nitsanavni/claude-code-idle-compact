@@ -122,6 +122,25 @@ describe('idle timer', () => {
   })
 })
 
+describe('cache window (maxIdleSeconds)', () => {
+  test('a timer that fires late (the machine slept) skips: the cache is likely cold', async () => {
+    const { app, clock, host } = setup({ tokens: BIG })
+    await app.onTurnComplete(MAIN)
+    clock.sleep(2 * 60 * 60 * 1000) // asleep 2h: no timer runs
+    await clock.advance(0) // wake: the overdue timer fires now
+    expect(host.data).toEqual([])
+    expect(app.status.lastOutcome).toBe(`skipped (idle): fired 7200s after the turn ended, past maxIdleSeconds ${DEFAULTS.maxIdleSeconds} (cache likely cold)`)
+  })
+
+  test('a timer a little late, still inside maxIdleSeconds, compacts', async () => {
+    const { app, clock, host } = setup({ tokens: BIG })
+    await app.onTurnComplete(MAIN)
+    clock.sleep(DEFAULTS.maxIdleSeconds * 1000)
+    await clock.advance(0)
+    expect(host.data).toEqual([{ call: 'session.compact' }])
+  })
+})
+
 describe('compaction', () => {
   test('dryRun only reports', async () => {
     const { app, clock, host, ui } = setup({ tokens: BIG, store: { overrides: { dryRun: true } } })
@@ -137,8 +156,8 @@ describe('compaction', () => {
       tokens: BIG,
       sessionCompact: { error: 'not in headless' },
       commandRun: { error: 'no such command' },
-      store: { overrides: { instructions: 'keep the plan' } },
     })
+    await app.setConfig({ instructions: 'keep the plan' })
     await app.onTurnComplete(MAIN)
     await clock.advance(IDLE_MS)
     expect(host.data).toEqual([
@@ -173,7 +192,8 @@ describe('compaction', () => {
     expect(a.host.data.at(-1)).toEqual({ call: 'prompt.submit', text: '🗜️ idle-compact: compacted 125k tokens (idle). Reply only "ok".' })
     expect(a.ui.data.map(x => x.kind)).toEqual(['log'])
 
-    const b = setup({ tokens: BIG, store: { overrides: { announce: 'prompt', afterPrompt: 'check status' } } })
+    const b = setup({ tokens: BIG, store: { overrides: { announce: 'prompt' } } })
+    await b.app.setConfig({ afterPrompt: 'check status' })
     await b.app.onTurnComplete(MAIN)
     await b.clock.advance(IDLE_MS + 5000)
     expect(b.host.data.slice(1)).toEqual([{ call: 'prompt.submit', text: '🗜️ idle-compact: compacted 125k tokens (idle). check status' }])
@@ -218,8 +238,30 @@ describe('tools', () => {
     expect((await status(app)).config).toEqual({ ...DEFAULTS, announce: 'log' })
   })
 
+  test('instructions and afterPrompt stay in this session: never written to the shared store', async () => {
+    const { app, store } = setup()
+    const out = JSON.parse(await app.setConfig({ instructions: 'keep X', afterPrompt: 'wake', minTokens: 5 }))
+    expect(out.config).toEqual({ ...DEFAULTS, instructions: 'keep X', afterPrompt: 'wake', minTokens: 5 })
+    expect(store.data).toEqual([{ key: 'overrides', value: { minTokens: 5 } }])
+    // another session over the same store does not see them
+    const other = IdleCompact.createNull({ store: { overrides: { minTokens: 5 } } })
+    expect((await other.config()).instructions).toBe('')
+  })
+
+  test('session fields an older version saved in the store are dropped from it', async () => {
+    const { app, store } = setup({ store: { overrides: { instructions: 'from another session', afterPrompt: 'x', minTokens: 5 } } })
+    expect(await app.config()).toEqual({ ...DEFAULTS, minTokens: 5 })
+    expect(store.data).toEqual([{ key: 'overrides', value: { minTokens: 5 } }])
+  })
+
+  test('reset clears session fields too', async () => {
+    const { app } = setup()
+    await app.setConfig({ instructions: 'keep X' })
+    expect(JSON.parse(await app.setConfig({ reset: true })).config).toEqual(DEFAULTS)
+  })
+
   test('status reports config, status and the context size now', async () => {
     const { app } = setup({ tokens: 4242 })
-    expect(await status(app)).toEqual({ config: DEFAULTS, layers: { userConfig: {}, projectFile: {}, live: {} }, status: { armed: false }, contextTokensNow: 4242 })
+    expect(await status(app)).toEqual({ config: DEFAULTS, layers: { userConfig: {}, projectFile: {}, live: {}, session: {} }, status: { armed: false }, contextTokensNow: 4242 })
   })
 })

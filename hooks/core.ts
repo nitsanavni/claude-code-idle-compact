@@ -2,9 +2,10 @@
 // Arm on the main loop's turn.complete, cancel on its turn.start, fire after
 // idleSeconds: compact when the context is at least minTokens and, after a
 // compaction, has grown minGrowth past the floor measured at the next turn's end.
+// A timer that fires past maxIdleSeconds (the machine slept) skips: the cache is likely cold.
 // Config is re-read at every arm and fire, so changes apply immediately.
 
-import { applyChange, channels, fromLegacy, parseProjectFile, pick, resolve, PROJECT_FILE, type Config, type Layers } from './config'
+import { applyChange, channels, fromLegacy, splitSession, parseProjectFile, pick, resolve, PROJECT_FILE, type Config, type Layers } from './config'
 import { Clock, Files, Host, Store, Ui, type Cancel, type HostNullOptions, type Response } from './infra'
 
 export type Status = Record<string, unknown> & { armed: boolean }
@@ -38,6 +39,8 @@ export class IdleCompact {
   private timer: Cancel | null = null
   private queued = false
   private measureFloor = false
+  private turnEndedAt: number | undefined
+  private session: Partial<Config> = {} // live changes to SESSION_KEYS: this session's only
 
   private readonly userConfig: Partial<Config>
 
@@ -65,7 +68,7 @@ export class IdleCompact {
     } catch (err) {
       file = { layer: {}, error: `${PROJECT_FILE}: ${String(err).slice(0, 200)}` }
     }
-    const layers = { userConfig: this.userConfig, projectFile: file.layer, live: await this.live() }
+    const layers = { userConfig: this.userConfig, projectFile: file.layer, live: await this.live(), session: this.session }
     return file.error ? { layers, error: file.error } : { layers }
   }
 
@@ -73,14 +76,18 @@ export class IdleCompact {
     return resolve((await this.layers()).layers)
   }
 
-  /** The live layer, moving a 0.5.x whole-config entry over once. */
+  /** The live layer, moving a 0.5.x whole-config entry over once, and dropping session fields an older version saved. */
   private async live(): Promise<Partial<Config>> {
     const { store } = this.deps
     const saved = await store.get('overrides')
-    if (saved !== undefined) return pick(saved)
+    if (saved !== undefined) {
+      const { shared, session } = splitSession(pick(saved))
+      if (Object.keys(session).length) await store.set('overrides', shared)
+      return shared
+    }
     const legacy = await store.get('config')
     if (legacy === undefined) return {}
-    const live = fromLegacy(legacy)
+    const live = splitSession(fromLegacy(legacy)).shared
     await store.set('overrides', live)
     await store.delete('config')
     return live
@@ -95,6 +102,7 @@ export class IdleCompact {
   async onTurnComplete(agentId: string | undefined): Promise<void> {
     if (agentId !== undefined) return
     this.status.lastTurnEndAt = this.iso()
+    this.turnEndedAt = this.deps.clock.now()
     if (this.measureFloor) {
       // the first turn after a compaction: what the context is now is its floor
       this.measureFloor = false
@@ -111,7 +119,9 @@ export class IdleCompact {
   // ---- tools ----
 
   async setConfig(input: Record<string, unknown>): Promise<string> {
-    await this.deps.store.set('overrides', applyChange(await this.live(), input))
+    const { shared, session } = splitSession(applyChange({ ...(await this.live()), ...this.session }, input))
+    await this.deps.store.set('overrides', shared)
+    this.session = session
     const cfg = await this.config()
     if (this.status.lastTurnEndAt) await this.arm()
     return JSON.stringify({ config: cfg, status: this.status }, null, 2)
@@ -152,8 +162,18 @@ export class IdleCompact {
     this.timer = null
     this.status.armed = false
     const cfg = await this.config()
-    if (cfg.enabled) await this.compact(cfg, 'idle')
-    else this.status.lastOutcome = 'disabled at fire time'
+    if (!cfg.enabled) {
+      this.status.lastOutcome = 'disabled at fire time'
+      return
+    }
+    const late = Math.round((this.deps.clock.now() - (this.turnEndedAt ?? this.deps.clock.now())) / 1000)
+    if (late > cfg.maxIdleSeconds) {
+      this.status.lastCheckAt = this.iso()
+      this.status.lastOutcome = `skipped (idle): fired ${late}s after the turn ended, past maxIdleSeconds ${cfg.maxIdleSeconds} (cache likely cold)`
+      this.deps.ui.log(`🗜️ idle-compact: ${this.status.lastOutcome}`)
+      return
+    }
+    await this.compact(cfg, 'idle')
   }
 
   private async requestedCompact(): Promise<void> {

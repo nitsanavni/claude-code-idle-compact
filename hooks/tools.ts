@@ -4,12 +4,13 @@ export const TOOLS = [
   {
     name: 'config',
     description:
-      'Read or change idle-compact settings; applies immediately (re-arms the idle timer). Fields: enabled, idleSeconds, minTokens, minGrowth (hysteresis: after a compaction, skip until the context grew this much past its new floor), dryRun, instructions, announce (comma list: log,toast,notify,prompt), afterPrompt (testing: text auto-submitted after a compaction to wake Claude; empty = off); reset:true restores defaults. No fields = just read.',
+      'Read or change idle-compact settings; applies immediately (re-arms the idle timer). Fields: enabled, idleSeconds, maxIdleSeconds (skip when the timer fires later than this after the turn, e.g. after sleep: cache cold), minTokens, minGrowth (hysteresis: after a compaction, skip until the context grew this much past its new floor), dryRun, instructions (this session only), announce (comma list: log,toast,notify,prompt), afterPrompt (testing: text auto-submitted after a compaction to wake Claude; empty = off; this session only); reset:true restores defaults. No fields = just read.',
     inputSchema: {
       type: 'object',
       properties: {
         enabled: { type: 'boolean' },
         idleSeconds: { type: 'number' },
+        maxIdleSeconds: { type: 'number' },
         minTokens: { type: 'number' },
         minGrowth: { type: 'number' },
         dryRun: { type: 'boolean' },

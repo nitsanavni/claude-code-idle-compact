@@ -72,6 +72,12 @@ export class Clock {
     await this.impl.advance(ms)
   }
 
+  /** Nulled only: move time on without running any timer, as a sleeping machine does; overdue timers run on the next `advance`. */
+  sleep(ms: number): void {
+    if (!(this.impl instanceof StubClock)) throw new Error('sleep() works on a nulled Clock only')
+    this.impl.sleep(ms)
+  }
+
   /** Nulled only: how many timers are waiting. */
   pending(): number {
     return this.impl instanceof StubClock ? this.impl.pending() : 0
@@ -93,13 +99,16 @@ class StubClock implements ClockImpl {
   pending(): number {
     return this.timers.length
   }
+  sleep(ms: number): void {
+    this.time += ms
+  }
   async advance(ms: number): Promise<void> {
     const until = this.time + ms
     for (;;) {
       const due = this.timers.filter(t => t.at <= until).sort((a, b) => a.at - b.at || a.seq - b.seq)[0]
       if (!due) break
       this.timers = this.timers.filter(t => t !== due)
-      this.time = due.at
+      this.time = Math.max(this.time, due.at) // an overdue timer runs late, at the time it is now
       await due.fn()
     }
     this.time = until

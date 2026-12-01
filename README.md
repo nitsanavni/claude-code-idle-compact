@@ -47,6 +47,7 @@ Settings:
 | --- | --- | --- |
 | `enabled` | `true` | Master switch |
 | `idleSeconds` | `1200` | How long to wait after a turn ends before compacting |
+| `maxIdleSeconds` | `3300` | Skip when the timer fires later than this after the turn ended, e.g. the Mac slept: the prompt cache is likely cold by then |
 | `minTokens` | `120000` | Skip compaction when the context is smaller than this |
 | `minGrowth` | `30000` | After a compaction, skip until the context has grown this much past its size after the compaction |
 | `dryRun` | `false` | Only report what would happen |
@@ -65,7 +66,8 @@ Each layer overrides the one before it, field by field:
    { "idleSeconds": 900, "minTokens": 150000 }
    ```
    Unknown keys and wrong types are ignored, and `status` shows them as `configError`.
-4. **Live changes** made with the `config` tool. They are saved in the plugin's store, per user and outside git, and they apply in every project. `reset: true` clears them and leaves layers 1 to 3 in place.
+4. **Live changes** made with the `config` tool. They are saved in the plugin's store, per user and outside git, and they apply in every project and every session. `reset: true` clears them and leaves layers 1 to 3 in place.
+   Exception: live changes to `instructions` and `afterPrompt` are about one conversation, so they stay in that session's memory and never reach the store. (Up to 0.7.1 they were stored and leaked into every other session; 0.8.0 drops any such stored value.)
 
 Not supported:
 - A user-level file such as `~/.claude/idle-compact.json`. Use the plugin options for that.
