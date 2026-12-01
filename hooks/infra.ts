@@ -213,6 +213,7 @@ export type HostCall =
 
 type HostImpl = {
   contextTokens(): Promise<number | undefined>
+  isBusy(): Promise<boolean>
   sessionCompact(instructions?: string): Promise<CompactAnswer>
   commandRun(command: string, args?: string): Promise<CompactAnswer>
   promptSubmit(text: string, asUser?: boolean): Promise<CompactAnswer>
@@ -221,6 +222,8 @@ type HostImpl = {
 export type HostNullOptions = {
   /** Context size `usage()` answers; a list is consumed in order. */
   tokens?: Response<number | undefined> | Response<number | undefined>[]
+  /** Whether a turn runs, as `session.info()` answers; a list is consumed in order. */
+  busy?: Response<boolean> | Response<boolean>[]
   sessionCompact?: Response<CompactAnswer> | Response<CompactAnswer>[]
   commandRun?: Response<CompactAnswer> | Response<CompactAnswer>[]
   promptSubmit?: Response<CompactAnswer> | Response<CompactAnswer>[]
@@ -229,11 +232,13 @@ export type HostNullOptions = {
 export class Host {
   static createNull(o: HostNullOptions = {}): Host {
     const tokens = new ConfigurableResponses('Host.contextTokens', o.tokens ?? 0)
+    const busy = new ConfigurableResponses<boolean>('Host.isBusy', o.busy ?? false)
     const compact = new ConfigurableResponses<CompactAnswer>('Host.sessionCompact', o.sessionCompact ?? undefined)
     const command = new ConfigurableResponses<CompactAnswer>('Host.commandRun', o.commandRun ?? undefined)
     const submit = new ConfigurableResponses<CompactAnswer>('Host.promptSubmit', o.promptSubmit ?? undefined)
     return new Host({
       contextTokens: async () => tokens.next(),
+      isBusy: async () => busy.next(),
       sessionCompact: async () => compact.next(),
       commandRun: async () => command.next(),
       promptSubmit: async () => submit.next(),
@@ -245,6 +250,9 @@ export class Host {
 
   contextTokens(): Promise<number | undefined> {
     return this.impl.contextTokens()
+  }
+  isBusy(): Promise<boolean> {
+    return this.impl.isBusy()
   }
   sessionCompact(instructions?: string): Promise<CompactAnswer> {
     this.output.emit(instructions ? { call: 'session.compact', instructions } : { call: 'session.compact' })
@@ -297,6 +305,7 @@ export function createUi($: $): Ui {
 export function createHost($: $): Host {
   return new Host({
     contextTokens: async () => (await $.session.usage()).context?.tokens,
+    isBusy: async () => (await $.session.info()).state?.status === 'busy',
     sessionCompact: i => $.session.compact(i ? { instructions: i } : undefined),
     commandRun: (command, args) => $.command.run(args ? { command, args } : { command }),
     promptSubmit: (text, asUser) => $.prompt.submit(asUser ? { text, asUser } : { text }),

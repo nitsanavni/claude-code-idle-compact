@@ -40,6 +40,7 @@ export class IdleCompact {
   private queued = false
   private measureFloor = false
   private turnEndedAt: number | undefined
+  private dueAt: number | undefined // when the armed timer should fire
   private session: Partial<Config> = {} // live changes to SESSION_KEYS: this session's only
 
   private readonly userConfig: Partial<Config>
@@ -154,7 +155,8 @@ export class IdleCompact {
     if (!cfg.enabled) return
     const ms = Math.max(1, cfg.idleSeconds) * 1000
     this.status.armed = true
-    this.status.fireAt = new Date(this.deps.clock.now() + ms).toISOString()
+    this.dueAt = this.deps.clock.now() + ms
+    this.status.fireAt = new Date(this.dueAt).toISOString()
     this.timer = this.deps.clock.after(ms, () => this.fire())
   }
 
@@ -166,11 +168,21 @@ export class IdleCompact {
       this.status.lastOutcome = 'disabled at fire time'
       return
     }
-    const late = Math.round((this.deps.clock.now() - (this.turnEndedAt ?? this.deps.clock.now())) / 1000)
-    if (late > cfg.maxIdleSeconds) {
+    // A timer runs late only when the machine slept; then the cache may be past its TTL.
+    const now = this.deps.clock.now()
+    const late = Math.round((now - (this.turnEndedAt ?? now)) / 1000)
+    const overdue = now - (this.dueAt ?? now) > 60_000
+    if (overdue && late > cfg.maxIdleSeconds) {
       this.status.lastCheckAt = this.iso()
       this.status.lastOutcome = `skipped (idle): fired ${late}s after the turn ended, past maxIdleSeconds ${cfg.maxIdleSeconds} (cache likely cold)`
       this.deps.ui.log(`🗜️ idle-compact: ${this.status.lastOutcome}`)
+      return
+    }
+    // session.compact rejects while a turn runs; a turn this mod did not see start
+    // (or one that started while this fire awaited) means the person is back.
+    if (await this.deps.host.isBusy().catch(() => false)) {
+      this.status.lastCheckAt = this.iso()
+      this.status.lastOutcome = 'skipped (idle): a turn is running; its end re-arms the timer'
       return
     }
     await this.compact(cfg, 'idle')

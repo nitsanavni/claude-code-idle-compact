@@ -132,11 +132,38 @@ describe('cache window (maxIdleSeconds)', () => {
     expect(app.status.lastOutcome).toBe(`skipped (idle): fired 7200s after the turn ended, past maxIdleSeconds ${DEFAULTS.maxIdleSeconds} (cache likely cold)`)
   })
 
+  test('an on-time fire compacts even when idleSeconds is past maxIdleSeconds: only a late timer skips', async () => {
+    const { app, clock, host } = setup({ tokens: BIG, store: { overrides: { idleSeconds: 4000 } } })
+    await app.onTurnComplete(MAIN)
+    await clock.advance(4000 * 1000)
+    expect(host.data).toEqual([{ call: 'session.compact' }])
+  })
+
   test('a timer a little late, still inside maxIdleSeconds, compacts', async () => {
     const { app, clock, host } = setup({ tokens: BIG })
     await app.onTurnComplete(MAIN)
     clock.sleep(DEFAULTS.maxIdleSeconds * 1000)
     await clock.advance(0)
+    expect(host.data).toEqual([{ call: 'session.compact' }])
+  })
+})
+
+describe('a turn running at fire time', () => {
+  test('the idle timer skips while a turn runs (turn.start not seen, or a race): the turn end re-arms', async () => {
+    const { app, clock, host } = setup({ tokens: BIG, busy: [true, false] })
+    await app.onTurnComplete(MAIN)
+    await clock.advance(IDLE_MS)
+    expect(host.data).toEqual([])
+    expect(app.status.lastOutcome).toBe('skipped (idle): a turn is running; its end re-arms the timer')
+    await app.onTurnComplete(MAIN)
+    await clock.advance(IDLE_MS)
+    expect(host.data).toEqual([{ call: 'session.compact' }])
+  })
+
+  test('a failing busy check counts as idle', async () => {
+    const { app, clock, host } = setup({ tokens: BIG, busy: { error: 'no info' } })
+    await app.onTurnComplete(MAIN)
+    await clock.advance(IDLE_MS)
     expect(host.data).toEqual([{ call: 'session.compact' }])
   })
 })

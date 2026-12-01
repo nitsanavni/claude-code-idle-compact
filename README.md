@@ -30,6 +30,7 @@ In the second story, nobody stops working. The mod gives Claude three tools: wit
 - When the timer fires, the mod checks the context size. If the context is at least `minTokens`, it runs `/compact`. After a compaction it waits until the context has grown `minGrowth` past its new size, so a session whose floor (tools, summary) is already above `minTokens` doesn't compact again every idle period.
 - It then announces the compaction with a toast, a log line and a push notification, so you can see it happened.
 - Starting a new turn resets the timer.
+- If a turn is running when the timer fires (one whose start the mod missed, or one that started just then), it skips; the end of that turn re-arms the timer.
 
 ## Tune it live
 
@@ -47,7 +48,7 @@ Settings:
 | --- | --- | --- |
 | `enabled` | `true` | Master switch |
 | `idleSeconds` | `1200` | How long to wait after a turn ends before compacting |
-| `maxIdleSeconds` | `3300` | Skip when the timer fires later than this after the turn ended, e.g. the Mac slept: the prompt cache is likely cold by then |
+| `maxIdleSeconds` | `3300` | Skip when the timer fires later than this after the turn ended, e.g. the Mac slept: the prompt cache is likely cold by then. An on-time fire is never skipped by this |
 | `minTokens` | `120000` | Skip compaction when the context is smaller than this |
 | `minGrowth` | `30000` | After a compaction, skip until the context has grown this much past its size after the compaction |
 | `dryRun` | `false` | Only report what would happen |
