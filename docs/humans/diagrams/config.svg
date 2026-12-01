@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" role="img" font-family="Inter, system-ui, sans-serif"><title>Which setting wins: four config layers, in order of precedence</title><style>/* Diagram style guide: shared by every human-facing diagram in docs/.
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 504" width="920" height="504" role="img" font-family="Inter, system-ui, sans-serif"><title>Which setting wins: five config layers, in order of precedence</title><style>/* Diagram style guide: shared by every human-facing diagram in docs/.
    Clear and vivid on a cool white page: Inter for words, JetBrains Mono for source,
    six saturated series hues with a fixed role each. Flat marks: no gradients, no glows.
    Tokens first; components below. Generators inline this file, so keep it small. */
@@ -129,11 +129,12 @@
 .g-rule   { stroke: var(--rule); stroke-width: 1; }
 .g-start  { fill: var(--ink-3); }
 </style>
-<rect class="d-bg" x="0.5" y="0.5" width="919" height="439" rx="14"/><text class="g-mono" x="290.8" y="38" text-anchor="middle" style="fill: var(--ink-2)">enabled</text>
-<text class="g-mono" x="424.4" y="38" text-anchor="middle" style="fill: var(--ink-2)">idleSeconds</text>
-<text class="g-mono" x="558" y="38" text-anchor="middle" style="fill: var(--ink-2)">minTokens</text>
-<text class="g-mono" x="691.6" y="38" text-anchor="middle" style="fill: var(--ink-2)">dryRun</text>
-<text class="g-mono" x="825.2" y="38" text-anchor="middle" style="fill: var(--ink-2)">announce</text>
+<rect class="d-bg" x="0.5" y="0.5" width="919" height="503" rx="14"/><text class="g-mono" x="279.7" y="38" text-anchor="middle" style="fill: var(--ink-2)">enabled</text>
+<text class="g-mono" x="391" y="38" text-anchor="middle" style="fill: var(--ink-2)">idleSeconds</text>
+<text class="g-mono" x="502.3" y="38" text-anchor="middle" style="fill: var(--ink-2)">minTokens</text>
+<text class="g-mono" x="613.7" y="38" text-anchor="middle" style="fill: var(--ink-2)">dryRun</text>
+<text class="g-mono" x="725" y="38" text-anchor="middle" style="fill: var(--ink-2)">announce</text>
+<text class="g-mono" x="836.3" y="38" text-anchor="middle" style="fill: var(--ink-2)">instructions</text>
 <text class="g-cap" x="28" y="38">Lower rows win ↓</text>
 <g class="h-mute"><circle class="d-dot-core" cx="34" cy="88" r="4"/></g>
 <text class="g-title" x="50" y="85">defaults</text>
@@ -149,39 +150,55 @@
 <line class="g-rule" x1="28" y1="248" x2="892" y2="248"/>
 <g class="h-plum"><circle class="d-dot-core" cx="34" cy="280" r="4"/></g>
 <text class="g-title" x="50" y="277">live changes</text>
-<text class="g-sub" x="50" y="295">the config tool, per user</text>
-<g class="h-mute"><line class="g-edge-h" x1="290.8" y1="102" x2="290.8" y2="360" style="stroke-width: 1.5; stroke-opacity: .5"/></g>
-<g class="h-plum"><line class="g-edge-h" x1="424.4" y1="294" x2="424.4" y2="360" style="stroke-width: 1.5; stroke-opacity: .5"/></g>
-<g class="h-sand"><line class="g-edge-h" x1="558" y1="230" x2="558" y2="360" style="stroke-width: 1.5; stroke-opacity: .5"/></g>
-<g class="h-plum"><line class="g-edge-h" x1="691.6" y1="294" x2="691.6" y2="360" style="stroke-width: 1.5; stroke-opacity: .5"/></g>
-<g class="h-sky"><line class="g-edge-h" x1="825.2" y1="166" x2="825.2" y2="360" style="stroke-width: 1.5; stroke-opacity: .5"/></g>
-<g class="h-mute"><rect class="d-span" x="262.8" y="74" width="56" height="28" rx="14"/><text class="g-mono" x="290.8" y="92.5" text-anchor="middle">true</text></g>
-<g class="h-mute"><rect class="g-box" x="396.4" y="74" width="56" height="28" rx="14" style="fill: var(--surface)"/><text class="g-mono" x="424.4" y="92.5" text-anchor="middle" style="fill: var(--ink-2)">1200</text></g>
-<g class="h-mute"><rect class="g-box" x="523.1" y="74" width="69.8" height="28" rx="14" style="fill: var(--surface)"/><text class="g-mono" x="558" y="92.5" text-anchor="middle" style="fill: var(--ink-2)">120000</text></g>
-<g class="h-mute"><rect class="g-box" x="660.3" y="74" width="62.5" height="28" rx="14" style="fill: var(--surface)"/><text class="g-mono" x="691.6" y="92.5" text-anchor="middle" style="fill: var(--ink-2)">false</text></g>
-<g class="h-mute"><rect class="g-box" x="761.4" y="74" width="127.6" height="28" rx="14" style="fill: var(--surface)"/><text class="g-mono" x="825.2" y="92.5" text-anchor="middle" style="fill: var(--ink-2)">log,toast,notify</text></g>
-<circle class="g-unset" cx="290.8" cy="152" r="2.2"/>
-<circle class="g-unset" cx="424.4" cy="152" r="2.2"/>
-<circle class="g-unset" cx="558" cy="152" r="2.2"/>
-<circle class="g-unset" cx="691.6" cy="152" r="2.2"/>
-<g class="h-sky"><rect class="d-span" x="779.3" y="138" width="91.7" height="28" rx="14"/><text class="g-mono" x="825.2" y="156.5" text-anchor="middle">log,toast</text></g>
-<circle class="g-unset" cx="290.8" cy="216" r="2.2"/>
-<g class="h-sand"><rect class="g-box" x="396.4" y="202" width="56" height="28" rx="14" style="fill: var(--surface)"/><text class="g-mono" x="424.4" y="220.5" text-anchor="middle" style="fill: var(--ink-2)">900</text></g>
-<g class="h-sand"><rect class="d-span" x="523.1" y="202" width="69.8" height="28" rx="14"/><text class="g-mono" x="558" y="220.5" text-anchor="middle">150000</text></g>
-<circle class="g-unset" cx="691.6" cy="216" r="2.2"/>
-<circle class="g-unset" cx="825.2" cy="216" r="2.2"/>
-<circle class="g-unset" cx="290.8" cy="280" r="2.2"/>
-<g class="h-plum"><rect class="d-span" x="396.4" y="266" width="56" height="28" rx="14"/><text class="g-mono" x="424.4" y="284.5" text-anchor="middle">300</text></g>
-<circle class="g-unset" cx="558" cy="280" r="2.2"/>
-<g class="h-plum"><rect class="d-span" x="663.6" y="266" width="56" height="28" rx="14"/><text class="g-mono" x="691.6" y="284.5" text-anchor="middle">true</text></g>
-<circle class="g-unset" cx="825.2" cy="280" r="2.2"/>
-<rect x="16" y="342" width="888" height="64" rx="12" style="fill: var(--bg); stroke: var(--rule)"/>
-<text class="g-title" x="50" y="371">in effect</text>
-<text class="g-sub" x="50" y="389">what the timer uses</text>
-<path class="g-head" d="M30 369 l4 5 l4 -5" style="stroke: var(--ink)"/>
-<g class="h-mute"><rect class="d-span" x="262.8" y="360" width="56" height="28" rx="14"/><text class="g-mono" x="290.8" y="378.5" text-anchor="middle">true</text></g>
-<g class="h-plum"><rect class="d-span" x="396.4" y="360" width="56" height="28" rx="14"/><text class="g-mono" x="424.4" y="378.5" text-anchor="middle">300</text></g>
-<g class="h-sand"><rect class="d-span" x="523.1" y="360" width="69.8" height="28" rx="14"/><text class="g-mono" x="558" y="378.5" text-anchor="middle">150000</text></g>
-<g class="h-plum"><rect class="d-span" x="663.6" y="360" width="56" height="28" rx="14"/><text class="g-mono" x="691.6" y="378.5" text-anchor="middle">true</text></g>
-<g class="h-sky"><rect class="d-span" x="779.3" y="360" width="91.7" height="28" rx="14"/><text class="g-mono" x="825.2" y="378.5" text-anchor="middle">log,toast</text></g>
+<text class="g-sub" x="50" y="295">the config tool, every session</text>
+<line class="g-rule" x1="28" y1="312" x2="892" y2="312"/>
+<g class="h-teal"><circle class="d-dot-core" cx="34" cy="344" r="4"/></g>
+<text class="g-title" x="50" y="341">this session</text>
+<text class="g-sub" x="50" y="359">live instructions, afterPrompt</text>
+<g class="h-mute"><line class="g-edge-h" x1="279.7" y1="102" x2="279.7" y2="424" style="stroke-width: 1.5; stroke-opacity: .5"/></g>
+<g class="h-plum"><line class="g-edge-h" x1="391" y1="294" x2="391" y2="424" style="stroke-width: 1.5; stroke-opacity: .5"/></g>
+<g class="h-sand"><line class="g-edge-h" x1="502.3" y1="230" x2="502.3" y2="424" style="stroke-width: 1.5; stroke-opacity: .5"/></g>
+<g class="h-plum"><line class="g-edge-h" x1="613.7" y1="294" x2="613.7" y2="424" style="stroke-width: 1.5; stroke-opacity: .5"/></g>
+<g class="h-sky"><line class="g-edge-h" x1="725" y1="166" x2="725" y2="424" style="stroke-width: 1.5; stroke-opacity: .5"/></g>
+<g class="h-teal"><line class="g-edge-h" x1="836.3" y1="358" x2="836.3" y2="424" style="stroke-width: 1.5; stroke-opacity: .5"/></g>
+<g class="h-mute"><rect class="d-span" x="251.7" y="74" width="56" height="28" rx="14"/><text class="g-mono" x="279.7" y="92.5" text-anchor="middle">true</text></g>
+<g class="h-mute"><rect class="g-box" x="363" y="74" width="56" height="28" rx="14" style="fill: var(--surface)"/><text class="g-mono" x="391" y="92.5" text-anchor="middle" style="fill: var(--ink-2)">1200</text></g>
+<g class="h-mute"><rect class="g-box" x="467.4" y="74" width="69.8" height="28" rx="14" style="fill: var(--surface)"/><text class="g-mono" x="502.3" y="92.5" text-anchor="middle" style="fill: var(--ink-2)">120000</text></g>
+<g class="h-mute"><rect class="g-box" x="582.4" y="74" width="62.5" height="28" rx="14" style="fill: var(--surface)"/><text class="g-mono" x="613.7" y="92.5" text-anchor="middle" style="fill: var(--ink-2)">false</text></g>
+<g class="h-mute"><rect class="g-box" x="672.3" y="74" width="105.3" height="28" rx="14" style="fill: var(--surface)"/><text class="g-mono" x="725" y="92.5" text-anchor="middle" style="fill: var(--ink-2)">log,toast,notify</text></g>
+<g class="h-mute"><rect class="g-box" x="808.3" y="74" width="56" height="28" rx="14" style="fill: var(--surface)"/><text class="g-mono" x="836.3" y="92.5" text-anchor="middle" style="fill: var(--ink-2)">&quot;&quot;</text></g>
+<circle class="g-unset" cx="279.7" cy="152" r="2.2"/>
+<circle class="g-unset" cx="391" cy="152" r="2.2"/>
+<circle class="g-unset" cx="502.3" cy="152" r="2.2"/>
+<circle class="g-unset" cx="613.7" cy="152" r="2.2"/>
+<g class="h-sky"><rect class="d-span" x="679.1" y="138" width="91.7" height="28" rx="14"/><text class="g-mono" x="725" y="156.5" text-anchor="middle">log,toast</text></g>
+<circle class="g-unset" cx="836.3" cy="152" r="2.2"/>
+<circle class="g-unset" cx="279.7" cy="216" r="2.2"/>
+<g class="h-sand"><rect class="g-box" x="363" y="202" width="56" height="28" rx="14" style="fill: var(--surface)"/><text class="g-mono" x="391" y="220.5" text-anchor="middle" style="fill: var(--ink-2)">900</text></g>
+<g class="h-sand"><rect class="d-span" x="467.4" y="202" width="69.8" height="28" rx="14"/><text class="g-mono" x="502.3" y="220.5" text-anchor="middle">150000</text></g>
+<circle class="g-unset" cx="613.7" cy="216" r="2.2"/>
+<circle class="g-unset" cx="725" cy="216" r="2.2"/>
+<circle class="g-unset" cx="836.3" cy="216" r="2.2"/>
+<circle class="g-unset" cx="279.7" cy="280" r="2.2"/>
+<g class="h-plum"><rect class="d-span" x="363" y="266" width="56" height="28" rx="14"/><text class="g-mono" x="391" y="284.5" text-anchor="middle">300</text></g>
+<circle class="g-unset" cx="502.3" cy="280" r="2.2"/>
+<g class="h-plum"><rect class="d-span" x="585.7" y="266" width="56" height="28" rx="14"/><text class="g-mono" x="613.7" y="284.5" text-anchor="middle">true</text></g>
+<circle class="g-unset" cx="725" cy="280" r="2.2"/>
+<circle class="g-unset" cx="836.3" cy="280" r="2.2"/>
+<circle class="g-unset" cx="279.7" cy="344" r="2.2"/>
+<circle class="g-unset" cx="391" cy="344" r="2.2"/>
+<circle class="g-unset" cx="502.3" cy="344" r="2.2"/>
+<circle class="g-unset" cx="613.7" cy="344" r="2.2"/>
+<circle class="g-unset" cx="725" cy="344" r="2.2"/>
+<g class="h-teal"><rect class="d-span" x="783.7" y="330" width="105.3" height="28" rx="14"/><text class="g-mono" x="836.3" y="348.5" text-anchor="middle">keep-the-plan</text></g>
+<rect x="16" y="406" width="888" height="64" rx="12" style="fill: var(--bg); stroke: var(--rule)"/>
+<text class="g-title" x="50" y="435">in effect</text>
+<text class="g-sub" x="50" y="453">what the timer uses</text>
+<path class="g-head" d="M30 433 l4 5 l4 -5" style="stroke: var(--ink)"/>
+<g class="h-mute"><rect class="d-span" x="251.7" y="424" width="56" height="28" rx="14"/><text class="g-mono" x="279.7" y="442.5" text-anchor="middle">true</text></g>
+<g class="h-plum"><rect class="d-span" x="363" y="424" width="56" height="28" rx="14"/><text class="g-mono" x="391" y="442.5" text-anchor="middle">300</text></g>
+<g class="h-sand"><rect class="d-span" x="467.4" y="424" width="69.8" height="28" rx="14"/><text class="g-mono" x="502.3" y="442.5" text-anchor="middle">150000</text></g>
+<g class="h-plum"><rect class="d-span" x="585.7" y="424" width="56" height="28" rx="14"/><text class="g-mono" x="613.7" y="442.5" text-anchor="middle">true</text></g>
+<g class="h-sky"><rect class="d-span" x="679.1" y="424" width="91.7" height="28" rx="14"/><text class="g-mono" x="725" y="442.5" text-anchor="middle">log,toast</text></g>
+<g class="h-teal"><rect class="d-span" x="783.7" y="424" width="105.3" height="28" rx="14"/><text class="g-mono" x="836.3" y="442.5" text-anchor="middle">keep-the-plan</text></g>
 </svg>

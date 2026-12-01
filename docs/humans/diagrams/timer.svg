@@ -139,6 +139,10 @@
 <path class="g-head" d="M411 193 l5 6 l5 -6"/>
 <path class="g-edge" d="M481 236 Q517 236 553 236"/>
 <path class="g-head" d="M546 231 L553 236 L546 241"/>
+<path class="g-edge" d="M451.4 200 Q517 166 582.6 132"/>
+<path class="g-head" d="M574.1 130.8 L582.6 132 L578.7 139.7"/>
+<path class="g-edge" d="M451.4 272 Q517 306 582.6 340"/>
+<path class="g-head" d="M578.7 332.3 L582.6 340 L574.1 341.2"/>
 <path class="g-edge" d="M721.4 200 Q787 166 852.6 132"/>
 <path class="g-head" d="M844.1 130.8 L852.6 132 L848.7 139.7"/>
 <path class="g-edge" d="M751 236 Q787 236 823 236"/>
@@ -169,6 +173,12 @@
 <g class="h-mute"><rect class="g-box" x="828" y="345" width="188" height="62" rx="31"/>
 <text class="g-title" x="922" y="373" text-anchor="middle">Dry run</text>
 <text class="g-sub" x="922" y="391" text-anchor="middle">a report, no change</text></g>
+<g class="h-mute"><rect class="g-box" x="558" y="65" width="188" height="62" rx="31"/>
+<text class="g-title" x="652" y="93" text-anchor="middle">Left alone</text>
+<text class="g-sub" x="652" y="111" text-anchor="middle">the cache went cold</text></g>
+<g class="h-mute"><rect class="g-box" x="558" y="345" width="188" height="62" rx="31"/>
+<text class="g-title" x="652" y="373" text-anchor="middle">Left alone</text>
+<text class="g-sub" x="652" y="391" text-anchor="middle">a turn is running</text></g>
 <g class="h-teal"><rect class="g-box" x="288" y="345" width="188" height="62" rx="31"/>
 <text class="g-title" x="382" y="373" text-anchor="middle">Requested</text>
 <text class="g-sub" x="382" y="391" text-anchor="middle">waits for the reply to end</text></g>
@@ -177,6 +187,8 @@
 <text class="g-elabel" x="247" y="189.9" text-anchor="middle">you send a message</text>
 <text class="g-elabel" x="382" y="157" text-anchor="middle">another reply ends, or a setting changes</text>
 <text class="g-elabel" x="517" y="228" text-anchor="middle">time is up</text>
+<text class="g-elabel" x="522.5" y="180.7" text-anchor="start">computer slept</text>
+<text class="g-elabel" x="511.5" y="320.7" text-anchor="end">reply under way</text>
 <text class="g-elabel" x="792.5" y="180.7" text-anchor="start">big enough</text>
 <text class="g-elabel" x="787" y="228" text-anchor="middle">too small</text>
 <text class="g-elabel" x="781.5" y="320.7" text-anchor="end">big enough, dry run on</text>

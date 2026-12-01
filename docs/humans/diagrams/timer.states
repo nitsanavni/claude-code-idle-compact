@@ -11,6 +11,8 @@ state  check    Size check — is it big enough?        at 2 0    amber
 state  done     Compacted — and you are notified      at 3 -1   green
 state  skip     Left alone — too small to matter      at 3 0    mute
 state  dry      Dry run — a report, no change         at 3 1    mute
+state  cold     Left alone — the cache went cold         at 2 -1   mute
+state  busy     Left alone — a turn is running          at 2 1    mute
 state  queued   Requested — waits for the reply to end  at 1 1    teal
 
 session -> idle   a session starts
@@ -18,6 +20,8 @@ idle -> armed     Claude finishes replying  bend 22
 armed -> idle     you send a message  bend 22
 armed -> armed    another reply ends, or a setting changes
 armed -> check    time is up
+armed -> cold     computer slept
+armed -> busy     reply under way
 check -> done     big enough
 check -> skip     too small
 check -> dry      big enough, dry run on
@@ -29,4 +33,6 @@ term  Big enough — the conversation holds at least 120,000 tokens (a token is 
 term  Notified — a short message on screen, a line in the mod's log, and a notification on your phone or desktop.
 term  Dry run — a setting for trying the mod out: it reports what it would have done and changes nothing.
 term  Claude asks to compact now — idle-compact gives Claude a tool for this (compact_after_turn). Ask Claude to "compact after this turn" and it skips the wait and the size check.
+term  Cache went cold — Claude Code keeps the conversation in a prompt cache for about an hour. A sleeping computer runs no timers, so the countdown can end hours late; by then compacting saves nothing, so it waits for the next reply instead (the limit is maxIdleSeconds, 55 minutes by default).
+term  A reply is under way — compaction can only run between turns. If you came back just as the countdown ended, your reply's end starts a new countdown.
 term  Session — one conversation with Claude Code, on your computer or in the cloud.

@@ -34,7 +34,7 @@ Why compact an idle conversation at all? A long conversation is expensive to com
 
 ## Read more
 
-- [Configuration](configuration.md): the settings, and the four places they come from.
+- [Configuration](configuration.md): the settings, and the five places they come from.
 - [The timer](timer.md): what happens between a turn ending and a compaction.
 - [Architecture](architecture.md): the internals, how the code is split, and why that makes it easy to test.
 

@@ -14,16 +14,17 @@ Seven settings control the mod. You will rarely need more than the first three.
 | `instructions` | `""` | What the compaction summary should focus on |
 | `afterPrompt` | `""` | For testing: a message sent after a compaction to wake Claude |
 
-## Four layers
+## Five layers
 
-A setting can be set in four places. Each one overrides the ones before it, one setting at a time:
+A setting can be set in five places. Each one overrides the ones before it, one setting at a time:
 
 1. **Defaults**, the table above.
 2. **Plugin options**: in `/config`, or under `pluginConfigs` in `settings.json`. Use these for your personal defaults.
 3. **The project file** `.claude/idle-compact.json`. Commit it to share settings with everyone working in the repo.
 4. **Live changes**: ask Claude, and it uses the `config` tool. These are yours alone, kept outside git, and they apply in every project and session until you ask Claude to reset them. A live `instructions` or `afterPrompt` is the exception: it stays in the session where you set it.
+5. **This session**: those two session-only live changes, on top of everything else.
 
-![Which setting wins: four config layers, in order of precedence](diagrams/config.svg)
+![Which setting wins: five config layers, in order of precedence](diagrams/config.svg)
 
 [Open the interactive page](https://raw.githack.com/nitsanavni/claude-code-idle-compact/main/docs/humans/diagrams/config.html)
 
